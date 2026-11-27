@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SOFMAN-C | Software a tu medida</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F8FF;--bg2:#FFFFFF;--card:#FFFFFF;--tx:#0A1230;--mu:#4D5B85;--bd:#DCE4F8;--b1:#1F4FD8;--t1:#38E1C6;--acc:#0E9F8E;--glow:rgba(31,79,216,.14);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#070C1C;--bg2:#0C1430;--card:#111A3A;--tx:#EAF0FF;--mu:#98A6CC;--bd:#223060;--acc:#38E1C6;--glow:rgba(56,225,198,.12);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#070C1C;--bg2:#0C1430;--card:#111A3A;--tx:#EAF0FF;--mu:#98A6CC;--bd:#223060;--acc:#38E1C6;--glow:rgba(56,225,198,.12);color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:calc(76px + env(safe-area-inset-top,0px))}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:400 17px/1.65 "DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60}
+h1,h2,h3{font-family:"Space Grotesk","DM Sans",system-ui,sans-serif;line-height:1.1;margin:0;letter-spacing:-.02em}
+a{color:inherit;text-decoration:none}
+.w{max-width:1120px;margin:0 auto;padding:0 22px}
+section{padding:92px 0}
+h2{font-size:clamp(30px,4.6vw,48px);margin-bottom:14px}
+.lead{color:var(--mu);max-width:560px;margin:0 0 44px}
+:focus-visible{outline:3px solid var(--t1);outline-offset:3px;border-radius:8px}
+#glow{position:fixed;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,var(--glow),transparent 65%);pointer-events:none;left:0;top:0;transform:translate(-50%,-50%);z-index:0;transition:opacity .3s}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--bd)}
+nav .w{display:flex;align-items:center;justify-content:space-between;height:70px}
+.brand{display:flex;align-items:center;gap:10px;font:700 22px "Space Grotesk",sans-serif}
+.brand b{color:var(--acc)}
+.brand svg{width:38px;height:38px}
+.hexs{animation:spin 14s linear infinite;transform-origin:50% 50%}
+@keyframes spin{to{transform:rotate(360deg)}}
+.links{display:flex;gap:26px;align-items:center;font-weight:500}
+.links a:not(.btn){color:var(--mu);transition:color .2s}
+.links a:not(.btn):hover{color:var(--tx)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:999px;font-weight:500;border:1px solid transparent;cursor:pointer;position:relative;overflow:hidden;transition:transform .2s}
+.btn:hover{transform:translateY(-3px)}
+.btn.p{background:linear-gradient(120deg,var(--b1),#2F7BFF);color:#fff}
+.btn.p::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.4) 50%,transparent 70%);transform:translateX(-120%);animation:shine 3.5s infinite}
+@keyframes shine{to{transform:translateX(120%)}}
+.btn.g{border-color:var(--bd);background:var(--card)}
+.btn svg{width:20px;height:20px}
+#hero{position:relative;padding:70px 0 90px;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;animation:float 12s ease-in-out infinite alternate}
+.blob.a{width:380px;height:380px;background:var(--b1);top:-90px;left:-100px;opacity:.28}
+.blob.b{width:320px;height:320px;background:var(--t1);bottom:-70px;right:5%;opacity:.28;animation-delay:-5s}
+@keyframes float{to{transform:translate(60px,40px) scale(1.15)}}
+.hg{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;position:relative;z-index:1}
+.tag{display:inline-block;padding:7px 16px;border:1px solid var(--bd);border-radius:999px;background:var(--card);color:var(--mu);font-size:15px;margin-bottom:22px}
+h1{font-size:clamp(40px,6.2vw,76px)}
+h1 span{display:block;background:linear-gradient(90deg,var(--b1),var(--acc),var(--b1));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 6s linear infinite}
+@keyframes flow{to{background-position:200% 0}}
+.hp{font-size:19px;color:var(--mu);max-width:520px;margin:22px 0 14px}
+.type{font:500 19px "Space Grotesk",sans-serif;min-height:30px;margin-bottom:28px}
+.type i{display:inline-block;width:2px;height:1.1em;background:var(--acc);margin-left:3px;vertical-align:-3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.phone{width:290px;margin:0 auto;border-radius:38px;border:8px solid var(--tx);background:var(--bg2);padding:20px 16px 22px;box-shadow:0 30px 80px var(--glow);animation:bob 6s ease-in-out infinite;position:relative}
+@keyframes bob{50%{transform:translateY(-14px) rotate(-1.5deg)}}
+.phone::before{content:"";display:block;width:80px;height:6px;border-radius:4px;background:var(--bd);margin:-8px auto 14px}
+.ph{display:flex;justify-content:space-between;font:500 14px "Space Grotesk",sans-serif;color:var(--mu)}
+.big{font:700 34px "Space Grotesk",sans-serif;margin:4px 0 0}
+.up{color:var(--acc);font-size:14px}
+.bars{display:flex;align-items:flex-end;gap:9px;height:110px;margin:16px 0}
+.bars i{flex:1;border-radius:6px 6px 2px 2px;background:linear-gradient(var(--t1),var(--b1));height:var(--h);transform-origin:bottom;animation:grow 1.4s cubic-bezier(.2,.9,.3,1) both,pulseb 4s ease-in-out 1.6s infinite}
+.bars i:nth-child(2){animation-delay:.1s,2s}.bars i:nth-child(3){animation-delay:.2s,2.4s}.bars i:nth-child(4){animation-delay:.3s,2.8s}.bars i:nth-child(5){animation-delay:.4s,3.2s}.bars i:nth-child(6){animation-delay:.5s,3.6s}
+@keyframes grow{from{transform:scaleY(0)}}
+@keyframes pulseb{50%{transform:scaleY(.82)}}
+.row{display:flex;justify-content:space-between;padding:9px 12px;border-radius:12px;background:var(--bg);margin-top:8px;font-size:15px}
+.row em{font-style:normal;color:var(--acc);font-weight:500}
+.chip{position:absolute;padding:8px 14px;border-radius:14px;background:var(--card);border:1px solid var(--bd);font-size:14px;box-shadow:0 10px 30px var(--glow);animation:bob 5s ease-in-out infinite}
+.chip.c1{right:-24px;top:70px;animation-delay:-2s}.chip.c2{left:-34px;bottom:90px;animation-delay:-1s}
+.mq{overflow:hidden;border-block:1px solid var(--bd);background:var(--bg2);padding:18px 0}
+.mt{display:flex;gap:56px;width:max-content;animation:scroll 28s linear infinite;font:500 24px "Space Grotesk",sans-serif;color:var(--mu)}
+.mt span::before{content:"+";color:var(--acc);margin-right:56px}
+.mq:hover .mt{animation-play-state:paused}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.q{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.qc{padding:28px;border-radius:20px;background:var(--card);border:1px solid var(--bd)}
+.qc h3{font-size:21px;margin-bottom:10px}
+.qc p{margin:0;color:var(--mu);font-size:16px}
+.sv{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.sc{padding:30px;border-radius:20px;background:var(--card);border:1px solid var(--bd);transition:transform .25s,border-color .25s,box-shadow .25s;transform-style:preserve-3d}
+.sc:hover{border-color:var(--b1);box-shadow:0 20px 50px var(--glow)}
+.ic{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-size:28px;background:linear-gradient(135deg,var(--glow),transparent);border:1px solid var(--bd);margin-bottom:18px;transition:transform .4s}
+.sc:hover .ic{transform:rotate(-10deg) scale(1.12)}
+.sc h3{font-size:22px;margin-bottom:8px}
+.sc p{margin:0;color:var(--mu);font-size:16px}
+#movil{background:var(--bg2);border-block:1px solid var(--bd)}
+.mg{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.ft{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.ft li{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border-radius:16px;background:var(--bg);border:1px solid var(--bd)}
+.ft li::before{content:"✓";flex:none;width:26px;height:26px;border-radius:50%;background:var(--b1);color:#fff;display:grid;place-items:center;font-size:14px;margin-top:2px}
+.st{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:s}
+.sp{padding:26px;border-radius:20px;border:1px solid var(--bd);background:var(--card);position:relative}
+.sp::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--b1),var(--t1));color:#fff;font:700 18px "Space Grotesk",sans-serif;margin-bottom:16px}
+.sp h3{font-size:20px;margin-bottom:6px}.sp p{margin:0;color:var(--mu);font-size:15.5px}
+.nums{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:34px}
+.nm{flex:1 1 200px;padding:22px 26px;border-radius:18px;background:var(--card);border:1px solid var(--bd)}
+.nm b{display:block;font:700 40px "Space Grotesk",sans-serif;color:var(--acc)}
+.nm span{color:var(--mu);font-size:15px}
+.vals{display:flex;flex-wrap:wrap;gap:12px}
+.vals span{padding:11px 22px;border-radius:999px;border:1px solid var(--bd);background:var(--card);font-weight:500;transition:transform .2s,background .2s,color .2s}
+.vals span:hover{background:var(--b1);color:#fff;transform:translateY(-4px) rotate(-2deg)}
+#cta{text-align:center}
+.cb{padding:70px 28px;border-radius:32px;background:linear-gradient(135deg,#1F4FD8,#0E2C8F);color:#fff;position:relative;overflow:hidden}
+.cb::before,.cb::after{content:"</>";position:absolute;font:700 120px "Space Grotesk",sans-serif;color:rgba(255,255,255,.07);animation:float 9s ease-in-out infinite alternate}
+.cb::before{left:3%;top:-10px}.cb::after{right:3%;bottom:-30px;animation-delay:-4s}
+.cb h2,.cb p{position:relative;z-index:1}
+.cb p{max-width:520px;margin:0 auto 28px;color:#D6E2FF}
+.btn.w2{background:#25D366;color:#073B1B;position:relative;z-index:1}
+footer{padding:44px 0 120px;border-top:1px solid var(--bd);background:var(--bg2)}
+footer .w{display:flex;justify-content:space-between;align-items:center;gap:22px;flex-wrap:wrap}
+footer p{margin:0;color:var(--mu);font-size:15px}
+.soc{display:flex;gap:12px}
+.soc a{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--bd);background:var(--card);transition:transform .25s,background .25s,color .25s}
+.soc a:hover{background:var(--b1);color:#fff;transform:translateY(-6px) rotate(8deg)}
+.soc svg{width:22px;height:22px}
+.wa{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:70;display:flex;align-items:center;gap:12px;flex-direction:row-reverse}
+.wb{width:64px;height:64px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;position:relative;box-shadow:0 10px 30px rgba(37,211,102,.5);animation:wob 5s ease-in-out infinite}
+.wb svg{width:34px;height:34px}
+.wb::before,.wb::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25D366;animation:ring 2.4s ease-out infinite}
+.wb::after{animation-delay:1.2s}
+@keyframes ring{from{transform:scale(1);opacity:.8}to{transform:scale(1.9);opacity:0}}
+@keyframes wob{0%,86%,100%{transform:rotate(0)}90%{transform:rotate(-12deg)}94%{transform:rotate(12deg)}98%{transform:rotate(-6deg)}}
+.bub{max-width:230px;padding:12px 16px;border-radius:16px 16px 4px 16px;background:var(--card);border:1px solid var(--bd);box-shadow:0 14px 40px var(--glow);font-size:15px;line-height:1.4;opacity:0;transform:translateY(10px) scale(.9);pointer-events:none;transition:.4s;position:relative}
+.bub.on{opacity:1;transform:none;pointer-events:auto}
+.bub button{position:absolute;top:-10px;left:-10px;width:24px;height:24px;border-radius:50%;border:1px solid var(--bd);background:var(--bg2);color:var(--mu);cursor:pointer;line-height:1}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+@media (max-width:860px){.hg,.mg{grid-template-columns:1fr}.q,.sv{grid-template-columns:1fr}.st{grid-template-columns:1fr 1fr}.links a:not(.btn){display:none}section{padding:64px 0}.chip{display:none}}
+@media (max-width:520px){.st{grid-template-columns:1fr}.bub{display:none}.links .btn{padding:11px 18px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.4-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></symbol>
+<symbol id="i-fb" viewBox="0 0 24 24"><path fill="currentColor" d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8z"/></symbol>
+<symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></symbol>
+<symbol id="i-tt" viewBox="0 0 24 24"><path d="M15 3v11.5a4.5 4.5 0 1 1-4.5-4.5M15 3c.4 2.6 2.2 4.4 5 4.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+<div id="glow" aria-hidden="true"></div>
+
+<nav><div class="w">
+<a class="brand" href="#inicio" aria-label="SOFMAN-C inicio">
+<svg viewBox="0 0 40 40" aria-hidden="true"><g class="hexs"><polygon points="20,3 35,11.5 35,28.5 20,37 5,28.5 5,11.5" fill="#1F4FD8"/></g><polygon points="20,9 30,14.8 30,25.2 20,31 10,25.2 10,14.8" fill="none" stroke="#38E1C6" stroke-width="2"/><path d="M17 14.5q-4 0-4 3 0 2.2 7 3 7 .8 7 3.2 0 2.8-4 2.8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" transform="translate(-.5 -1)"/></svg>
+<span>SOFMAN<b>-C</b></span></a>
+<div class="links"><a href="#servicios">Servicios</a><a href="#giros">Giros</a><a href="#movil">Desde tu celular</a><a href="#proceso">Proceso</a>
+<a class="btn p" data-wa href="https://wa.me/528180863222" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Cotizar</a></div>
+</div></nav>
+
+<header id="inicio"><section id="hero" style="padding-top:70px"><div class="blob a"></div><div class="blob b"></div>
+<div class="w hg">
+<div>
+<span class="tag">Desarrollo de software a la medida</span>
+<h1>Software a tu medida.<span>Negocio sin desorden.</span></h1>
+<p class="hp">Concentra todos tus procesos en un solo sistema. Tus áreas trabajan en conjunto y tú ves tu dinero, tus ventas y tus reportes desde el celular.</p>
+<div class="type" aria-live="off">Creamos <span id="ty"></span><i></i></div>
+<div class="cta"><a class="btn p" data-wa href="https://wa.me/528180863222" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Cotiza por WhatsApp</a><a class="btn g" href="#servicios">Ver servicios</a></div>
+</div>
+<div style="position:relative"><div class="phone" aria-hidden="true">
+<div class="ph"><span>Panel SOFMAN-C</span><span>Hoy</span></div>
+<p class="big" id="v1" data-to="48250">$0</p><span class="up">Ventas del día</span>
+<div class="bars"><i style="--h:40%"></i><i style="--h:62%"></i><i style="--h:50%"></i><i style="--h:78%"></i><i style="--h:66%"></i><i style="--h:94%"></i></div>
+<div class="row"><span>Orden de compra #128</span><em>Autorizar</em></div>
+<div class="row"><span>Almacén</span><em>Respaldado</em></div>
+</div>
+<span class="chip c1">📦 Inventario al día</span><span class="chip c2">📊 Reporte listo</span></div>
+</div></section></header>
+
+<div class="mq" id="giros" aria-label="Giros de negocio"><div class="mt">
+<span>Parquímetros</span><span>Tiendas de abarrotes</span><span>Gimnasios</span><span>Carwash</span><span>Restaurantes</span><span>Cualquier giro</span>
+<span>Parquímetros</span><span>Tiendas de abarrotes</span><span>Gimnasios</span><span>Carwash</span><span>Restaurantes</span><span>Cualquier giro</span>
+</div></div>
+
+<section><div class="w">
+<h2 class="rv">¿Tienes problemas con tus procesos?</h2>
+<p class="lead rv">Si te suena alguna de estas situaciones, tu negocio necesita un sistema hecho para él.</p>
+<div class="q">
+<div class="qc rv"><h3>Cierre de mes</h3><p>¿No sabes dónde guardaste tus archivos digitales? Nuestro software lo organiza todo de forma automática.</p></div>
+<div class="qc rv"><h3>Tareas manuales</h3><p>Sigues con herramientas convencionales. Con software optimizas tiempos, y el tiempo es dinero.</p></div>
+<div class="qc rv"><h3>Áreas desconectadas</h3><p>Cada área trabaja por su lado. Concentra todo en un solo software para que trabajen en conjunto.</p></div>
+</div></div></section>
+
+<section id="servicios" style="padding-top:20px"><div class="w">
+<h2 class="rv">Lo que desarrollamos para ti</h2>
+<p class="lead rv">Cada sistema se diseña según las necesidades de tu empresa, no al revés.</p>
+<div class="sv">
+<div class="sc rv"><div class="ic">📦</div><h3>Gestor de almacén</h3><p>Controla entradas, salidas y existencias en tiempo real.</p></div>
+<div class="sc rv"><div class="ic">🧾</div><h3>Pedidos y órdenes de compra</h3><p>Atiende solicitudes y autoriza compras o servicios en equipo.</p></div>
+<div class="sc rv"><div class="ic">💳</div><h3>Puntos de venta</h3><p>Para parquímetros, abarrotes, gimnasios, carwash, restaurantes y cualquier giro.</p></div>
+<div class="sc rv"><div class="ic">👥</div><h3>Gestor de personal</h3><p>Organiza a tu equipo, sus horarios y su información.</p></div>
+<div class="sc rv"><div class="ic">🧩</div><h3>Portal de módulos</h3><p>Un solo acceso que concentra todos tus módulos especializados.</p></div>
+<div class="sc rv"><div class="ic">🌐</div><h3>Páginas web dinámicas</h3><p>Sitios modernos y especializados en tu negocio, como este.</p></div>
+</div></div></section>
+
+<section id="movil"><div class="w mg">
+<div><h2 class="rv">Maneja tu empresa desde tu celular</h2>
+<p class="lead rv" style="margin-bottom:26px">Con unos cuantos clics visualizas tu dinero, tus ventas, tus reportes y todas las áreas de tu negocio.</p>
+<ul class="ft">
+<li class="rv">Tu equipo autoriza órdenes de compra, servicio o cualquier actividad.</li>
+<li class="rv">Atiende solicitudes de clientes, proveedores o de tu propia operación.</li>
+<li class="rv">Reportes eficientes, claros y seguros, y cualquier función que quieras añadir.</li>
+<li class="rv">Respaldo de información para que tus datos estén siempre a salvo.</li>
+</ul></div>
+<div><div class="nums">
+<div class="nm rv"><b data-c="100">0</b><span>% hecho a tu medida</span></div>
+<div class="nm rv"><b data-c="24">0</b><span>horas, desde tu dispositivo</span></div>
+<div class="nm rv"><b data-c="1">0</b><span>solo sistema para todo</span></div>
+</div>
+<div class="qc rv"><h3>Orden en tu información</h3><p>Organizar tu información es vital para dejar todo en su lugar, evitar el desorden y garantizar la seguridad de tus datos.</p></div></div>
+</div></section>
+
+<section id="proceso"><div class="w">
+<h2 class="rv">Así trabajamos</h2>
+<p class="lead rv">Un proceso sencillo, de tu idea al sistema funcionando.</p>
+<div class="st">
+<div class="sp rv"><h3>Platicamos</h3><p>Entendemos cómo funciona tu negocio y qué te estorba.</p></div>
+<div class="sp rv"><h3>Diseñamos</h3><p>Planeamos módulos, pantallas y reportes a tu medida.</p></div>
+<div class="sp rv"><h3>Desarrollamos</h3><p>Construimos tu software y lo probamos contigo.</p></div>
+<div class="sp rv"><h3>Entregamos</h3><p>Te acompañamos para que tu equipo lo use con confianza.</p></div>
+</div>
+<h3 class="rv" style="margin:56px 0 18px;font-size:26px">Lo que nos define</h3>
+<div class="vals rv"><span>Compromiso</span><span>Personalización</span><span>Seguridad</span><span>Innovación</span><span>Claridad</span><span>Cercanía</span></div>
+</div></section>
+
+<section id="cta" style="padding-top:20px"><div class="w"><div class="cb">
+<h2 class="rv">Tu tiempo es dinero. Empieza hoy.</h2>
+<p class="rv">Cuéntanos qué necesita tu negocio y te mostramos cómo un sistema a la medida lo ordena.</p>
+<a class="btn w2" data-wa href="https://wa.me/528180863222" target="_blank" rel="noopener"><svg width="20" height="20"><use href="#i-wa"/></svg>Escríbenos por WhatsApp</a>
+</div></div></section>
+
+<footer><div class="w">
+<div><div class="brand" style="margin-bottom:8px"><span>SOFMAN<b>-C</b></span></div><p>Software a tu medida · © 2026 SOFMAN-C</p></div>
+<div class="soc">
+<a data-social="facebook" href="https://www.facebook.com/sofmanc" target="_blank" rel="noopener" aria-label="Facebook"><svg><use href="#i-fb"/></svg></a>
+<a data-social="instagram" href="https://www.instagram.com/sofmanc" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a>
+<a data-social="tiktok" href="https://www.tiktok.com/@sofmanc" target="_blank" rel="noopener" aria-label="TikTok"><svg><use href="#i-tt"/></svg></a>
+</div></div></footer>
+
+<div class="wa">
+<a class="wb" data-wa href="https://wa.me/528180863222" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg><use href="#i-wa"/></svg></a>
+<div class="bub" id="bub"><button id="bx" aria-label="Cerrar">×</button>¿Hablamos? Cotiza tu software a la medida por WhatsApp.</div>
+</div>
+
+<script>
+var CONFIG={
+  whatsapp:"528180863222",
+  facebook:"https://www.facebook.com/sofmanc",
+  instagram:"https://www.instagram.com/sofmanc",
+  tiktok:"https://www.tiktok.com/@sofmanc"
+};
+var MSG="¡Hola SOFMAN-C! 👋 Me interesa cotizar software a la medida. Vi que ofrecen:\n\n• Gestor de almacén\n• Gestor de pedidos y órdenes de compra\n• Puntos de venta (parquímetros, abarrotes, gimnasios, carwash, restaurantes y cualquier giro)\n• Gestor de personal\n• Portal de módulos especializados\n• Páginas web dinámicas\n\n¿Me pueden dar más información?";
+var WA="https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(MSG);
+document.querySelectorAll("[data-wa]").forEach(function(a){a.href=WA});
+document.querySelectorAll("[data-social]").forEach(function(a){a.href=CONFIG[a.dataset.social]});
+
+var words=["gestores de almacén","puntos de venta","órdenes de compra","control de personal","páginas web dinámicas"],wi=0,ci=0,del=false,ty=document.getElementById("ty");
+(function tick(){var w=words[wi];ci+=del?-1:1;ty.textContent=w.slice(0,ci);var d=del?35:75;
+if(!del&&ci===w.length){del=true;d=1500}else if(del&&ci===0){del=false;wi=(wi+1)%words.length;d=350}setTimeout(tick,d)})();
+
+function money(el,to){var t0=null;(function f(t){if(!t0)t0=t;var p=Math.min((t-t0)/1800,1);el.textContent="$"+Math.round(to*(1-Math.pow(1-p,3))).toLocaleString("es-MX");if(p<1)requestAnimationFrame(f)})(performance.now())}
+money(document.getElementById("v1"),48250);
+setInterval(function(){var e=document.getElementById("v1");var n=parseInt(e.textContent.replace(/\D/g,""))+Math.round(40+Math.random()*180);e.textContent="$"+n.toLocaleString("es-MX")},3200);
+
+function count(el){var to=+el.dataset.c,t0=null;(function f(t){if(!t0)t0=t;var p=Math.min((t-t0)/1400,1);el.textContent=Math.round(to*p);if(p<1)requestAnimationFrame(f)})(performance.now())}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");e.target.querySelectorAll("[data-c]").forEach(count);io.unobserve(e.target)}})},{threshold:.15});
+document.querySelectorAll(".rv").forEach(function(el){io.observe(el)});
+
+var g=document.getElementById("glow");
+addEventListener("pointermove",function(e){g.style.left=e.clientX+"px";g.style.top=e.clientY+"px"});
+document.querySelectorAll(".sc").forEach(function(c){
+c.addEventListener("pointermove",function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform="perspective(700px) rotateY("+(x*8)+"deg) rotateX("+(-y*8)+"deg) translateY(-6px)"});
+c.addEventListener("pointerleave",function(){c.style.transform=""})});
+
+var b=document.getElementById("bub");
+setTimeout(function(){b.classList.add("on")},3500);
+setTimeout(function(){b.classList.remove("on")},13000);
+document.getElementById("bx").onclick=function(){b.classList.remove("on")};
+</script>
+</body>
+</html>
